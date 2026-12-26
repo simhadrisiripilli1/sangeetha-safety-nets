@@ -1,0 +1,41 @@
+{
+  "sequence": "main-sequence",
+  "sourceArchive": "watermark-removed-Drone_filming_apartment_safety_nets_6c347839_72f72bab-jpg-frames.zip",
+  "frameCount": 120,
+  "width": 1280,
+  "height": 720,
+  "aspectRatio": 1.7777777777777777,
+  "format": "webp",
+  "pattern": "/frames/main-sequence/frame-{NNN}.webp",
+  "quality": 80,
+  "originalBytes": 36012765,
+  "optimizedBytes": 7884090,
+  "savingsPercent": 78.1,
+  "segments": {
+    "grandReveal": {
+      "start": 1,
+      "end": 40,
+      "label": "Grand Apartment Reveal"
+    },
+    "balconyApproach": {
+      "start": 41,
+      "end": 70,
+      "label": "Balcony Approach"
+    },
+    "safetyNetDetail": {
+      "start": 71,
+      "end": 96,
+      "label": "Safety Net Close-Up"
+    },
+    "transition": {
+      "start": 97,
+      "end": 106,
+      "label": "Interior Cross-Dissolve"
+    },
+    "familySafety": {
+      "start": 107,
+      "end": 120,
+      "label": "Family & Child Safety"
+    }
+  }
+}

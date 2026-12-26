@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy: #07111f;
+  --color-charcoal: #101820;
+  --color-emerald-brand: #00a878;
+  --color-emerald-soft: #2cc79a;
+  --color-champagne: #c6c9cc;
+  --color-warm-white: #f7f7f3;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: dark;
+  --navy: #07111f;
+  --charcoal: #101820;
+  --emerald: #00a878;
+  --champagne: #c6c9cc;
+  --warm-white: #f7f7f3;
+  --hairline: rgba(198, 201, 204, 0.16);
+  --hairline-strong: rgba(198, 201, 204, 0.3);
+}
+
+html {
+  background-color: var(--navy);
+  color: var(--warm-white);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--navy);
+  color: var(--warm-white);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Subtle luxury architectural noise grain */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Editorial hairline divider */
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-all {
+  border: 1px solid var(--hairline);
+}
+
+/* Architectural subtle glass surface */
+.glass-panel {
+  background: rgba(7, 17, 31, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(198, 201, 204, 0.16);
+}
+
+/* Subtle emerald ambient glow */
+.emerald-ambient {
+  background: radial-gradient(
+    ellipse 55% 45% at 50% 50%,
+    rgba(0, 168, 120, 0.14) 0%,
+    rgba(0, 168, 120, 0.03) 48%,
+    transparent 76%
+  );
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07111f;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 201, 204, 0.24);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 168, 120, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-soft,
+  .animate-service-reveal,
+  .particle-layer {
+    animation: none !important;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-22px) translateX(8px);
+    opacity: 0.7;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.8s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes serviceReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-service-reveal {
+  animation: serviceReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Editorial button fill hover */
+.btn-emerald {
+  position: relative;
+  overflow: hidden;
+  background-color: #00a878;
+  color: #07111f;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.btn-emerald:hover {
+  background-color: #16ba8a;
+  box-shadow: 0 12px 36px -12px rgba(0, 168, 120, 0.55);
+  transform: translateY(-1px);
+}
+
+.btn-outline-lux {
+  border: 1px solid rgba(247, 247, 243, 0.28);
+  color: #f7f7f3;
+  transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.btn-outline-lux:hover {
+  border-color: #00a878;
+  background-color: rgba(0, 168, 120, 0.12);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(0, 168, 120, 0.32);
+  color: #f7f7f3;
+}
